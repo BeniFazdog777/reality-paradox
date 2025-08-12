@@ -1,0 +1,194 @@
+[gd_scene load_steps=16 format=3 uid="uid://dee1v0eexy5gr"]
+
+[ext_resource type="Texture2D" uid="uid://ktcb8jbuqewc" path="res://Assets/Sprites/Prota/Beni1run(1).png" id="1_eegfb"]
+[ext_resource type="AudioStream" uid="uid://dk5iv165fklqq" path="res://Assets/Sonido y Musica/salto---efecto-de-sonido.mp3" id="1_srl76"]
+[ext_resource type="Texture2D" uid="uid://fulltr1m455f" path="res://Assets/Sprites/Prota/Beni1agachado.png" id="2_au660"]
+[ext_resource type="Texture2D" uid="uid://cdqac0u1rx58q" path="res://Assets/Sprites/Prota/Beni1run(2).png" id="2_srl76"]
+[ext_resource type="Texture2D" uid="uid://dunk5cepva52l" path="res://Assets/Sprites/Prota/Beni1run(3).png" id="3_u6ax5"]
+[ext_resource type="Texture2D" uid="uid://newfqhdbq42g" path="res://Assets/Sprites/Prota/Beni1(2).png" id="5_eegfb"]
+[ext_resource type="Texture2D" uid="uid://0sljslwqk2g7" path="res://Assets/Sprites/Prota/Beni1(3).png" id="6_srl76"]
+[ext_resource type="Texture2D" uid="uid://bg5u06pgqxpy0" path="res://Assets/Sprites/Prota/Beni1.png" id="7_c2dh0"]
+[ext_resource type="Texture2D" uid="uid://d3i28hsvortip" path="res://Assets/Sprites/Prota/Beni1Salto(1).png" id="7_u6ax5"]
+[ext_resource type="Texture2D" uid="uid://gasf2jexe3bu" path="res://Assets/Sprites/Prota/Beni1Salto(2).png" id="8_au660"]
+[ext_resource type="AudioStream" uid="uid://iqawsidl786p" path="res://Assets/Sonido y Musica/paso.mp3" id="10_u6ax5"]
+
+[sub_resource type="GDScript" id="GDScript_xsu1a"]
+resource_name = "Player"
+script/source = "extends CharacterBody2D
+
+
+var direccionjugadorder = true
+var agachado = false
+
+@onready var Benianims = $Beni
+
+var two_players = false
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+
+
+
+func _ready() -> void:
+	$Beni.play(\"Parado\")
+
+	$\"../Segundo jugador\".disable_mode = true
+	$\"../Segundo jugador\".visible = false
+
+func _physics_process(delta: float) -> void:
+
+	animacion()
+
+	if two_players == true:
+		$\"../Segundo jugador\".disable_mode = false
+		$\"../Segundo jugador\".visible = true
+
+	if Input.is_action_just_pressed(\"ui_m\"):
+		two_players = true
+
+	if direccionjugadorder and velocity.x <0:
+		scale.x *= -1
+		direccionjugadorder = false
+
+	if not direccionjugadorder and velocity.x >0:
+		scale.x *= -1
+		direccionjugadorder = true
+
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	if Input.is_action_just_pressed(\"ui_Z\") and is_on_floor() and two_players == false:
+		velocity.y = JUMP_VELOCITY
+		$\"Salto---efecto-de-sonido\".play()
+
+	if Input.is_action_just_pressed(\"ui_m\") and is_on_floor() and two_players == true:
+		velocity.y = JUMP_VELOCITY
+		$\"Salto---efecto-de-sonido\".play()
+
+	var direction := Input.get_axis(\"ui_left\", \"ui_right\")
+
+	if direction:
+		velocity.x = direction * SPEED
+
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()
+
+func animacion():
+	if not is_on_floor():
+		Benianims.play(\"Salto\")
+		if velocity.y < 0:
+			Benianims.play(\"Salto\")
+		return
+	if is_on_floor():
+		if Input.is_action_pressed(\"ui_Down\") and velocity.x == 0:
+			agachado = true
+		else:
+			agachado = false
+	else:
+			agachado = false
+	if velocity.x:
+		Benianims.play(\"Correr\")
+
+	else:
+		if agachado != true:
+			Benianims.play(\"Parado\")
+		else:
+			Benianims.play(\"Agachado\")
+	if agachado == true:
+		Benianims.play(\"Agachado\")
+		$\"Agachado colision\".disabled = false
+		$BeniColision.disabled = true
+	if agachado == false:
+		$\"Agachado colision\".disabled = true
+		$BeniColision.disabled = false
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1340j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_au660")
+}],
+"loop": true,
+"name": &"Agachado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_eegfb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_srl76")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u6ax5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_srl76")
+}],
+"loop": true,
+"name": &"Correr",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_c2dh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_eegfb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_srl76")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_c2dh0")
+}],
+"loop": true,
+"name": &"Parado",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_u6ax5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_au660")
+}],
+"loop": true,
+"name": &"Salto",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g735c"]
+size = Vector2(22, 58.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_au660"]
+size = Vector2(20, 22)
+
+[node name="Player" type="CharacterBody2D"]
+script = SubResource("GDScript_xsu1a")
+
+[node name="Salto---efecto-de-sonido" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_srl76")
+
+[node name="Beni" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 1)
+sprite_frames = SubResource("SpriteFrames_1340j")
+animation = &"Parado"
+
+[node name="Paso" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_u6ax5")
+
+[node name="BeniColision" type="CollisionShape2D" parent="."]
+position = Vector2(-3, 2.75)
+shape = SubResource("RectangleShape2D_g735c")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-2, -72)
+zoom = Vector2(1.645, 1.645)
+
+[node name="Agachado colision" type="CollisionShape2D" parent="."]
+position = Vector2(-3, 21)
+shape = SubResource("RectangleShape2D_au660")
+disabled = true

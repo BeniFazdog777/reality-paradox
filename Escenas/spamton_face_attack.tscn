@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3 uid="uid://bwg3sgaa84512"]
+
+[ext_resource type="PackedScene" uid="uid://bcgel3s3ynhh8" path="res://Escenas/bala.tscn" id="1_gv41u"]
+[ext_resource type="Texture2D" uid="uid://dkofo7ywrp017" path="res://Assets/Sprites/SPAMTON/Spamton Face attack (1).png" id="2_gv41u"]
+[ext_resource type="Texture2D" uid="uid://chkmlelfceoio" path="res://Assets/Sprites/SPAMTON/Spamton Face attack (2).png" id="3_4h5n0"]
+[ext_resource type="Texture2D" uid="uid://ct734a0crbds5" path="res://Assets/Sprites/SPAMTON/Spamton Face attack destruction (1).png" id="4_1wy1s"]
+[ext_resource type="Texture2D" uid="uid://c4wdu3ny2b23u" path="res://Assets/Sprites/SPAMTON/Spamton Face attack destruction (2).png" id="5_v1wj5"]
+[ext_resource type="AudioStream" uid="uid://c53wsauk188g5" path="res://Assets/Sonido y Musica/sndbomb-deltarune.mp3" id="6_nq80q"]
+
+[sub_resource type="GDScript" id="GDScript_aalq5"]
+script/source = "extends Area2D
+@export var escena_bala: PackedScene
+
+func _ready():
+	add_to_group(\"Destruyete\")
+	connect(\"area_entered\", Callable(self, \"_on_area_entered\"))
+	$CaraSP.play(\"default\")
+
+func _on_area_entered(area: Area2D):
+	print(\"Detectado:\", area.name)
+	if area.is_in_group(\"balas\"):
+		print(\"BOOM\")
+		morir()
+
+func morir():
+	$CaraSP.play(\"romperse\") # Si tenés animación
+	$BOOM.play() # Si tenés sonido
+	await $CaraSP.animation_finished
+	queue_free()
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pkuvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gv41u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4h5n0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_1wy1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_v1wj5")
+}],
+"loop": false,
+"name": &"romperse",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_33h41"]
+size = Vector2(17, 23)
+
+[node name="spamton face attack" type="Area2D"]
+script = SubResource("GDScript_aalq5")
+escena_bala = ExtResource("1_gv41u")
+
+[node name="CaraSP" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_pkuvu")
+frame_progress = 0.908281
+
+[node name="CaraCL" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_33h41")
+
+[node name="BOOM" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_nq80q")

@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cmrm7xalfx1it"]
+
+[ext_resource type="Script" uid="uid://b8x2rjemn78sh" path="res://Escenas/area.gd" id="1_hqf2v"]
+[ext_resource type="AudioStream" uid="uid://bb7hdohdd6rwj" path="res://Assets/Sonido y Musica/Once Upon a Time.mp3" id="2_hqf2v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqf2v"]
+size = Vector2(740, 20)
+
+[node name="Area" type="Area2D"]
+script = ExtResource("1_hqf2v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(360, 0)
+shape = SubResource("RectangleShape2D_hqf2v")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_hqf2v")
+max_distance = 9.22337e+18

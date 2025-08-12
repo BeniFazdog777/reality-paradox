@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://dt1m8myxg4jxl"]
+
+[ext_resource type="Texture2D" uid="uid://bxn2q82ftmqw1" path="res://Assets/Sprites/Prota/BeniMM(1).png" id="1_ag32y"]
+[ext_resource type="Texture2D" uid="uid://oiegxxosppuc" path="res://Assets/Sprites/Prota/BeniMM(2).png" id="2_22igb"]
+
+[sub_resource type="GDScript" id="GDScript_ag32y"]
+script/source = "extends CharacterBody2D
+
+func _ready():
+	$SPBMM.play(\"Mov\")
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n8jwh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ag32y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_22igb")
+}],
+"loop": true,
+"name": &"Mov",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qndo2"]
+
+[node name="BeniMM" type="CharacterBody2D"]
+script = SubResource("GDScript_ag32y")
+
+[node name="SPBMM" type="AnimatedSprite2D" parent="."]
+position = Vector2(2, 0)
+sprite_frames = SubResource("SpriteFrames_n8jwh")
+animation = &"Mov"
+frame_progress = 0.59859
+
+[node name="CollBMM" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_qndo2")

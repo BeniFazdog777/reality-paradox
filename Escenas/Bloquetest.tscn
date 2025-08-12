@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8p1xvm2ynjxf"]
+
+[ext_resource type="Texture2D" uid="uid://br50ovwu7arkm" path="res://Assets/Sprites/Test/BloqueTest.png" id="1_pkotx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4161"]
+size = Vector2(16, 16)
+
+[node name="Bloquetest" type="StaticBody2D"]
+
+[node name="BloqueTest" type="Sprite2D" parent="."]
+texture = ExtResource("1_pkotx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_n4161")

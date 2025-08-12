@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://3reu16o7f1kg"]
+
+[sub_resource type="GDScript" id="GDScript_h0tct"]
+script/source = "extends Node
+
+var turno = true
+"
+
+[node name="Node" type="Node"]
+script = SubResource("GDScript_h0tct")

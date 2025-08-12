@@ -1,0 +1,304 @@
+[gd_scene load_steps=25 format=3 uid="uid://cmspc8u3t4xr0"]
+
+[ext_resource type="Texture2D" uid="uid://djovwn5aabsq7" path="res://Assets/Sprites/Batalla test/Beni hud.png" id="1_sdlx7"]
+[ext_resource type="Texture2D" uid="uid://bp85aeq4rmpeq" path="res://Assets/Sprites/Batalla test/Hud Beni Acoplete.png" id="1_xxbgx"]
+[ext_resource type="Texture2D" uid="uid://bslinmqduf3r6" path="res://Assets/Sprites/Batalla test/Buttons.png" id="2_ndqjk"]
+[ext_resource type="Texture2D" uid="uid://dvd57cb7414oy" path="res://Assets/Sprites/Batalla test/Buttons action.png" id="4_i02t2"]
+[ext_resource type="FontFile" uid="uid://d0wokoptrh6s0" path="res://Assets/Sprites/Menu/Mars_Needs_Cunnilingus.ttf" id="4_lla8o"]
+[ext_resource type="PackedScene" uid="uid://chj1bqbgx0u53" path="res://Escenas/atacar.tscn" id="6_i02t2"]
+
+[sub_resource type="GDScript" id="GDScript_pwt17"]
+script/source = "extends Control
+
+var medidor_sprite: AnimatedSprite2D
+var barra_sprite: AnimatedSprite2D
+var barra_pos := 0.0
+var direccion := -1
+var activo := false
+
+signal ataque_terminado(danio)
+
+var enemigo_objetivo = null
+@export var velocidad := 400.0
+
+func _ready():
+	# Rutas correctas a tus nodos
+	if has_node(\"BarraDeAtaque\"):
+		barra_sprite = $BarraDeAtaque
+	else:
+		push_error(\"No se encontró el nodo 'BarraDeAtaque'\")
+
+	if has_node(\"MedidorDeAtaque\"):
+		medidor_sprite = $MedidorDeAtaque
+	else:
+		push_error(\"No se encontró el nodo 'MedidorDeAtaque'\")
+
+	# Inicializa animación si existe
+	if barra_sprite and barra_sprite.sprite_frames:
+		var animaciones = barra_sprite.sprite_frames.get_animation_names()
+		if \"default\" in animaciones:
+			barra_sprite.animation = \"default\"
+		elif animaciones.size() > 0:
+			barra_sprite.animation = animaciones[0]
+
+func iniciar(enemigo):
+	if not barra_sprite:
+		push_error(\"barra_sprite no está asignado. Revisa la ruta.\")
+		return
+
+	enemigo_objetivo = enemigo
+	activo = true
+	barra_pos = size.x - 20
+	direccion = -1
+	show()
+
+func _process(delta):
+	if not activo or not barra_sprite or not barra_sprite.sprite_frames:
+		return
+
+	# Ancho del frame actual
+	var frame_size_x := 0.0
+	if barra_sprite.animation in barra_sprite.sprite_frames.get_animation_names():
+		var tex = barra_sprite.sprite_frames.get_frame_texture(barra_sprite.animation, barra_sprite.frame)
+		if tex:
+			frame_size_x = tex.get_size().x
+
+	barra_pos += direccion * velocidad * delta
+
+	if barra_pos < 0:
+		barra_pos = 0
+		direccion = 1
+	elif barra_pos > size.x - frame_size_x:
+		barra_pos = size.x - frame_size_x
+		direccion = -1
+
+	barra_sprite.position.x = barra_pos
+
+	if Input.is_action_just_pressed(\"ui_Z\"):
+		if medidor_sprite:
+			medidor_sprite.play(\"Z\")
+		activo = false
+		hide()
+		emit_signal(\"ataque_terminado\", 10)
+		print(\"Ataque terminado\")
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_i02t2"]
+font = ExtResource("4_lla8o")
+font_size = 24
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jjyg"]
+atlas = ExtResource("4_i02t2")
+region = Rect2(0, 0, 31, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxbgx"]
+atlas = ExtResource("2_ndqjk")
+region = Rect2(0, 0, 31, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xxbgx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3jjyg")
+}],
+"loop": true,
+"name": &"Usando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxbgx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ieptc"]
+atlas = ExtResource("4_i02t2")
+region = Rect2(32, 0, 31, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lla8o"]
+atlas = ExtResource("2_ndqjk")
+region = Rect2(32, 0, 31, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i02t2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ieptc")
+}],
+"loop": true,
+"name": &"Usando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lla8o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqcjg"]
+atlas = ExtResource("4_i02t2")
+region = Rect2(64, 0, 31, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwt17"]
+atlas = ExtResource("2_ndqjk")
+region = Rect2(64, 0, 31, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3jjyg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqcjg")
+}],
+"loop": true,
+"name": &"Usando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwt17")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w087u"]
+atlas = ExtResource("4_i02t2")
+region = Rect2(96, 0, 31, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boyuh"]
+atlas = ExtResource("2_ndqjk")
+region = Rect2(96, 0, 31, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ieptc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w087u")
+}],
+"loop": true,
+"name": &"Usando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boyuh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta12i"]
+atlas = ExtResource("4_i02t2")
+region = Rect2(128, 0, 31, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15jf4"]
+atlas = ExtResource("2_ndqjk")
+region = Rect2(128, 0, 31, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iqcjg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ta12i")
+}],
+"loop": true,
+"name": &"Usando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15jf4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pwt17"]
+font_size = 24
+
+[node name="Interfaz en batalla" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_right = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_pwt17")
+
+[node name="HudBeniAcoplete" type="Sprite2D" parent="."]
+position = Vector2(514.5, 567.5)
+scale = Vector2(2.01415, 1.98592)
+texture = ExtResource("1_xxbgx")
+
+[node name="Hud" type="Sprite2D" parent="."]
+position = Vector2(513, 532)
+scale = Vector2(2, 2)
+texture = ExtResource("1_sdlx7")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 583.0
+offset_top = 511.0
+offset_right = 613.0
+offset_bottom = 535.0
+text = "90"
+label_settings = SubResource("LabelSettings_i02t2")
+
+[node name="Fight_btt" type="AnimatedSprite2D" parent="."]
+position = Vector2(352, 601)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_xxbgx")
+animation = &"Usando"
+
+[node name="Act_btt" type="AnimatedSprite2D" parent="."]
+position = Vector2(432, 601)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_i02t2")
+
+[node name="Item_btt" type="AnimatedSprite2D" parent="."]
+position = Vector2(511, 601)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3jjyg")
+
+[node name="Mercy_btt" type="AnimatedSprite2D" parent="."]
+position = Vector2(590, 601)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ieptc")
+
+[node name="Defend_btt" type="AnimatedSprite2D" parent="."]
+position = Vector2(671, 601)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_iqcjg")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 577.0
+offset_right = 359.0
+offset_bottom = 600.0
+label_settings = SubResource("LabelSettings_pwt17")
+
+[node name="MinijuegoContainer" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 497.0
+offset_top = 579.0
+offset_right = 537.0
+offset_bottom = 619.0
+
+[node name="Atacar" parent="MinijuegoContainer" instance=ExtResource("6_i02t2")]
+layout_mode = 1
+offset_left = -5.0
+offset_top = -5.0
+offset_right = -6.0
+offset_bottom = -5.0

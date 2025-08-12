@@ -1,0 +1,659 @@
+[gd_scene load_steps=37 format=3 uid="uid://cmgikuq4mvale"]
+
+[ext_resource type="Texture2D" uid="uid://fir1ogax8r02" path="res://Assets/Sprites/SPAMTON/Spamton Neo Head (1).png" id="1_37k08"]
+[ext_resource type="Texture2D" uid="uid://clh717nwgqosc" path="res://Assets/Sprites/SPAMTON/Spamton Neo Right Arm.png" id="1_fa75q"]
+[ext_resource type="Texture2D" uid="uid://dxhafw3phpcf1" path="res://Assets/Sprites/SPAMTON/Spamton Neo Wing Right.png" id="1_qwore"]
+[ext_resource type="Texture2D" uid="uid://duujctaxb5xvv" path="res://Assets/Sprites/SPAMTON/Spamton Neo Head (2).png" id="2_l4kce"]
+[ext_resource type="Texture2D" uid="uid://dccktjfgxiasn" path="res://Assets/Sprites/SPAMTON/Spamton Neo Right Leg.png" id="2_wgk7w"]
+[ext_resource type="Texture2D" uid="uid://dpb34xvwv687u" path="res://Assets/Sprites/SPAMTON/Spamton Neo Head (3).png" id="3_7tint"]
+[ext_resource type="Texture2D" uid="uid://dyokqf5ghiipr" path="res://Assets/Sprites/SPAMTON/Spamton Neo Left Leg.png" id="3_qwore"]
+[ext_resource type="Texture2D" uid="uid://i3l5sfk6rgqs" path="res://Assets/Sprites/SPAMTON/Spamton Neo Body.png" id="4_og3gt"]
+[ext_resource type="Texture2D" uid="uid://b3i3qi17joskj" path="res://Assets/Sprites/SPAMTON/Spamton Neo Left Arm.png" id="5_ownfj"]
+[ext_resource type="Texture2D" uid="uid://dprhxc51uapui" path="res://Assets/Sprites/SPAMTON/Spamton Neo Wing Left.png" id="10_og3gt"]
+
+[sub_resource type="GDScript" id="GDScript_37k08"]
+script/source = "extends CharacterBody2D
+
+@export var vida_max := 50
+var vida := vida_max
+
+func _ready():
+	$Cabeza/CabezaSP.play(\"[HYPER LINK BLOCKED]\")
+	$\"Brazo Izq/BIAP\".play(\"Brazo izq\")
+	$\"Brazo Der/BDAP\".play(\"Brazo der\")
+	$\"Ala Der/ADAP\".play(\"Ala der\")
+	$\"Ala Izq/AIAP\".play(\"Ala izq\")
+	$\"Pierna Izq/PIAP\".play(\"Pierna izq\")
+	$\"Pierna Der/PDAP\".play(\"Pierna der\")
+	$Torso/TAP.play(\"Torso\")
+
+func recibir_daño(cantidad: int) -> void:
+	vida -= cantidad
+	print(\"El enemigo recibió \", cantidad, \" de daño. Vida restante: \", vida)
+
+	if vida <= 0:
+		morir()
+
+func morir():
+	print(\"El enemigo ha sido derrotado\")
+	queue_free()  # lo elimina de la escena
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tq7nk"]
+
+[sub_resource type="Animation" id="Animation_qwore"]
+resource_name = "Brazo Izq"
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Brazo Izq/BIAP")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray(),
+"times": PackedFloat32Array()
+}
+tracks/1/type = "animation"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Brazo Der/BDAP")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": PackedStringArray(),
+"times": PackedFloat32Array()
+}
+tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ala Der/ADAP")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": PackedStringArray(),
+"times": PackedFloat32Array()
+}
+tracks/3/type = "animation"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ala Izq/AIAP")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": PackedStringArray(),
+"times": PackedFloat32Array()
+}
+tracks/4/type = "animation"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pierna Der/PDAP")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": PackedStringArray(),
+"times": PackedFloat32Array()
+}
+tracks/5/type = "animation"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pierna Izq/PIAP")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"clips": PackedStringArray(),
+"times": PackedFloat32Array()
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_og3gt"]
+_data = {
+&"Brazo Izq": SubResource("Animation_qwore")
+}
+
+[sub_resource type="Animation" id="Animation_6ada7"]
+resource_name = "Ala der"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ADSP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-51, 22), Vector2(-51, 22), Vector2(-51, 22)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ADSP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.26927, 0.0831236]
+}
+
+[sub_resource type="Animation" id="Animation_4gg22"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ADSP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-51, 22)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ADSP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ylcrc"]
+_data = {
+&"Ala der": SubResource("Animation_6ada7"),
+&"RESET": SubResource("Animation_4gg22")
+}
+
+[sub_resource type="Animation" id="Animation_c4h4p"]
+resource_name = "Brazo der"
+length = 1.879
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BDSP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.79, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-22, 63), Vector2(-30, 60), Vector2(-3.8147e-06, 59)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BDSP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.79, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.704983, -0.850346]
+}
+
+[sub_resource type="Animation" id="Animation_pjs8g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BDSP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-22, 63)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BDSP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6ada7"]
+_data = {
+&"Brazo der": SubResource("Animation_c4h4p"),
+&"RESET": SubResource("Animation_pjs8g")
+}
+
+[sub_resource type="Animation" id="Animation_ylcrc"]
+resource_name = "Pierna der"
+length = 1.375
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PDSP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.62, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-22, 118), Vector2(-22, 118), Vector2(3, 130)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PDSP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.62, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.223369, -0.476665]
+}
+
+[sub_resource type="Animation" id="Animation_4amv5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PDSP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-22, 118)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PDSP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_58i6t"]
+_data = {
+&"Pierna der": SubResource("Animation_ylcrc"),
+&"RESET": SubResource("Animation_4amv5")
+}
+
+[sub_resource type="Animation" id="Animation_2saql"]
+resource_name = "Pierna izq"
+length = 1.39
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PISP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.52, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(30, 125), Vector2(43, 116), Vector2(9, 134)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PISP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.52, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.317552, 0.508158]
+}
+
+[sub_resource type="Animation" id="Animation_epetb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PISP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(30, 125)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PISP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tyrhs"]
+_data = {
+&"Pierna izq": SubResource("Animation_2saql"),
+&"RESET": SubResource("Animation_epetb")
+}
+
+[sub_resource type="Animation" id="Animation_tyrhs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TorsoSP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6, 54)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TorsoSP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_58i6t"]
+resource_name = "Torso"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TorsoSP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.63, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(6, 54), Vector2(-8, 56), Vector2(11, 54)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TorsoSP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.63, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.295119, -0.258882]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p71cf"]
+_data = {
+&"RESET": SubResource("Animation_tyrhs"),
+&"Torso": SubResource("Animation_58i6t")
+}
+
+[sub_resource type="Animation" id="Animation_og3gt"]
+resource_name = "Brazo izq"
+length = 1.283
+loop_mode = 1
+step = 0.0666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BISP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.51, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(34, 69), Vector2(-3.75081, 60.0161), Vector2(48.2072, 49.8002)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BISP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.51, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.00730665, 0.985681, -1.17073]
+}
+
+[sub_resource type="Animation" id="Animation_ownfj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BISP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(34, 69)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BISP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.00730665]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ownfj"]
+_data = {
+&"Brazo izq": SubResource("Animation_og3gt"),
+&"RESET": SubResource("Animation_ownfj")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x8veq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_37k08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_l4kce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7tint")
+}],
+"loop": true,
+"name": &"[HYPER LINK BLOCKED]",
+"speed": 2.0
+}]
+
+[sub_resource type="Animation" id="Animation_p71cf"]
+resource_name = "Ala izq"
+length = 1.225
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AISP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.44, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(88, 38), Vector2(93, 37), Vector2(71, 76)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AISP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.44, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.186956, 0.499484]
+}
+
+[sub_resource type="Animation" id="Animation_7hmpr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AISP:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(88, 38)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AISP:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sku5l"]
+_data = {
+&"Ala izq": SubResource("Animation_p71cf"),
+&"RESET": SubResource("Animation_7hmpr")
+}
+
+[node name="Spamton NEO" type="CharacterBody2D"]
+script = SubResource("GDScript_37k08")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tq7nk")
+disabled = true
+
+[node name="AnimationPlayerGeneral" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_og3gt")
+}
+
+[node name="Ala Der" type="Node2D" parent="."]
+
+[node name="ADSP" type="Sprite2D" parent="Ala Der"]
+position = Vector2(-51, 22)
+texture = ExtResource("1_qwore")
+
+[node name="ADAP" type="AnimationPlayer" parent="Ala Der"]
+libraries = {
+&"": SubResource("AnimationLibrary_ylcrc")
+}
+
+[node name="Brazo Der" type="Node2D" parent="."]
+
+[node name="BDSP" type="Sprite2D" parent="Brazo Der"]
+position = Vector2(-22, 63)
+texture = ExtResource("1_fa75q")
+
+[node name="BDAP" type="AnimationPlayer" parent="Brazo Der"]
+libraries = {
+&"": SubResource("AnimationLibrary_6ada7")
+}
+
+[node name="Pierna Der" type="Node2D" parent="."]
+
+[node name="PDSP" type="Sprite2D" parent="Pierna Der"]
+position = Vector2(-22, 118)
+texture = ExtResource("2_wgk7w")
+
+[node name="PDAP" type="AnimationPlayer" parent="Pierna Der"]
+libraries = {
+&"": SubResource("AnimationLibrary_58i6t")
+}
+
+[node name="Pierna Izq" type="Node2D" parent="."]
+
+[node name="PISP" type="Sprite2D" parent="Pierna Izq"]
+position = Vector2(30, 125)
+texture = ExtResource("3_qwore")
+
+[node name="PIAP" type="AnimationPlayer" parent="Pierna Izq"]
+libraries = {
+&"": SubResource("AnimationLibrary_tyrhs")
+}
+
+[node name="Torso" type="Node2D" parent="."]
+
+[node name="TorsoSP" type="Sprite2D" parent="Torso"]
+position = Vector2(6, 54)
+texture = ExtResource("4_og3gt")
+
+[node name="TAP" type="AnimationPlayer" parent="Torso"]
+libraries = {
+&"": SubResource("AnimationLibrary_p71cf")
+}
+
+[node name="Brazo Izq" type="Node2D" parent="."]
+rotation = 0.00415259
+
+[node name="BISP" type="Sprite2D" parent="Brazo Izq"]
+position = Vector2(34, 69)
+rotation = -0.00730665
+texture = ExtResource("5_ownfj")
+
+[node name="BIAP" type="AnimationPlayer" parent="Brazo Izq"]
+libraries = {
+&"": SubResource("AnimationLibrary_ownfj")
+}
+
+[node name="Cabeza" type="Node2D" parent="."]
+
+[node name="CabezaSP" type="AnimatedSprite2D" parent="Cabeza"]
+sprite_frames = SubResource("SpriteFrames_x8veq")
+animation = &"[HYPER LINK BLOCKED]"
+frame_progress = 0.858762
+
+[node name="Ala Izq" type="Node2D" parent="."]
+
+[node name="AISP" type="Sprite2D" parent="Ala Izq"]
+position = Vector2(88, 38)
+texture = ExtResource("10_og3gt")
+
+[node name="AIAP" type="AnimationPlayer" parent="Ala Izq"]
+libraries = {
+&"": SubResource("AnimationLibrary_sku5l")
+}

@@ -1,0 +1,265 @@
+[gd_scene load_steps=12 format=3 uid="uid://b2d14k3ckbqww"]
+
+[ext_resource type="Texture2D" uid="uid://bkfc4vma2ny8l" path="res://Assets/Sprites/Cosas utíles (Batallas)/soul_yellow(down).png" id="2_5xksy"]
+[ext_resource type="Texture2D" uid="uid://dnjj56iisalcl" path="res://Assets/Sprites/Cosas utíles (Batallas)/soul_yellow(left).png" id="3_uk4lf"]
+[ext_resource type="Texture2D" uid="uid://cvue6fbmml20d" path="res://Assets/Sprites/Cosas utíles (Batallas)/soul_yellow(right).png" id="4_8nhfa"]
+[ext_resource type="Texture2D" uid="uid://b332tlcxsq0i4" path="res://Assets/Sprites/Cosas utíles (Batallas)/soul_yellow(up).png" id="5_nevgl"]
+[ext_resource type="Texture2D" uid="uid://y7af1rg3jxqf" path="res://Assets/Sprites/Cosas utíles (Batallas)/soul_blue.png" id="6_4raow"]
+[ext_resource type="Texture2D" uid="uid://brhnkrj6vja3r" path="res://Assets/Sprites/Cosas utíles (Batallas)/soul_red.png" id="7_spsp5"]
+[ext_resource type="PackedScene" uid="uid://bcgel3s3ynhh8" path="res://Escenas/bala.tscn" id="8_5xksy"]
+[ext_resource type="Texture2D" uid="uid://bdhw2xh1pi685" path="res://Assets/Sprites/Cosas utíles (Batallas)/soul_green.png" id="8_f3omx"]
+
+[sub_resource type="GDScript" id="GDScript_u5mju"]
+script/source = "extends CharacterBody2D
+
+@export var escena_bala: PackedScene
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+var azul = false
+var verde = false
+var amarillo = false
+var amarillolados = 0
+var cargando_disparo := false
+var tiempo_carga := 0.0
+var tiempo_max_carga := 2.0
+var puede_cargar := true
+
+func _ready():
+	var escena_actual = get_tree().get_current_scene().name
+	if escena_actual == \"BIG SHOT\":
+		amarillo = true
+		azul = false
+		verde = false
+		amarillolados = 2
+	print(\"Nombre de la escena actual:\", get_tree().get_current_scene().name)
+
+func _physics_process(delta: float) -> void:
+
+	if azul == true:
+		verde = false
+		amarillo = false
+	if verde == true:
+		azul = false
+		amarillo = false
+	if amarillo == true:
+		azul = false
+		verde = false
+
+	if Input.is_action_just_pressed(\"ui_1\"):
+		amarillolados = 0
+	if Input.is_action_just_pressed(\"ui_2\"):
+		amarillolados = 1
+	if Input.is_action_just_pressed(\"ui_3\"):
+		amarillolados = 2
+	if Input.is_action_just_pressed(\"ui_4\"):
+		amarillolados = 3
+	if Input.is_action_just_pressed(\"ui_V\") and verde == false:
+		verde = true
+		azul = false
+		amarillo = false
+		print(\"Verde activo\")
+	if Input.is_action_just_pressed(\"ui_A\") and amarillo == false:
+		amarillo = true
+		azul = false
+		verde = false
+		print(\"Amarillo activo\")
+	if Input.is_action_just_pressed(\"ui_B\") and azul == false:
+		azul = true
+		verde = false
+		amarillo = false
+		print(\"Azul activo\")
+	if Input.is_action_just_pressed(\"ui_T\") and azul == true or Input.is_action_just_pressed(\"ui_T\") and verde == true or Input.is_action_just_pressed(\"ui_T\") and amarillo == true:
+		azul = false
+		verde = false
+		amarillo = false
+		print(\"Rojo activo\")
+	if Input.is_action_pressed(\"ui_R\") and amarillo and puede_cargar:
+		if not cargando_disparo:
+			cargando_disparo = true
+			tiempo_carga = 0.0
+		else:
+			tiempo_carga += delta
+		# Aquí podés poner efecto de carga visual
+
+	if Input.is_action_just_released(\"ui_R\") and amarillo and cargando_disparo:
+		cargando_disparo = false
+
+		if tiempo_carga > 0.5:
+			disparar_cargado(tiempo_carga)
+		else:
+			disparar_bala()
+
+		puede_cargar = false
+		await get_tree().create_timer(0.3).timeout
+		puede_cargar = true
+
+	if not is_on_floor() and azul == true:
+		velocity += get_gravity() * delta
+
+	if Input.is_action_just_pressed(\"ui_up\") and is_on_floor() and azul == true:
+		velocity.y = JUMP_VELOCITY
+
+
+	var direction := Input.get_axis(\"ui_left\", \"ui_right\")
+	var directiony := Input.get_axis(\"ui_down\", \"ui_up\")
+
+	if direction and verde == false:
+		velocity.x = direction * SPEED
+	if not direction and verde == false:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	if directiony and azul == false and verde == false:
+		velocity.y = directiony * SPEED * -1
+	if not directiony and azul == false and verde == false:
+		velocity.y = move_toward(velocity.y, 0, SPEED)
+
+	move_and_slide()
+
+	if azul == true:
+		$Almaanims.play(\"Azul\")
+	if azul == false and amarillo == false and verde == false:
+		$Almaanims.play(\"Rojo\")
+	if amarillo == true and amarillolados == 0:
+		$Almaanims.play(\"Amarillo(up)\")
+	if amarillo == true and amarillolados == 1:
+		$Almaanims.play(\"Amarillo(down)\")
+	if amarillo == true and amarillolados == 2:
+		$Almaanims.play(\"Amarillo(right)\")
+	if amarillo == true and amarillolados == 3:
+		$Almaanims.play(\"Amarillo(left)\")
+	if verde == true:
+		$Almaanims.play(\"Verde\")
+
+func disparar_bala():
+	if not amarillo or escena_bala == null:
+		print(\"JA ESTUPIDO\")
+		return
+
+	var bala = escena_bala.instantiate()
+	match amarillolados:
+		0:
+			bala.direction = Vector2.UP
+		1:
+			bala.direction = Vector2.DOWN
+		2:
+			bala.direction = Vector2.RIGHT
+		3:
+			bala.direction = Vector2.LEFT
+	bala.ajustar_animacion()
+	get_tree().get_current_scene().add_child(bala)
+	bala.global_position = global_position
+	print(\"FUNCIONA\")
+	match amarillolados:
+		0:
+			bala.direction = Vector2.UP
+		1:
+			bala.direction = Vector2.DOWN
+		2:
+			bala.direction = Vector2.RIGHT
+		3:
+			bala.direction = Vector2.LEFT
+
+func disparar_cargado(tiempo_carga: float):
+	if escena_bala == null:
+		return
+
+	var potencia = clamp(tiempo_carga / tiempo_max_carga, 0.0, 1.0)
+
+	for i in range(3):
+		var bala = escena_bala.instantiate()
+		bala.global_position = global_position
+
+		match amarillolados:
+			0:
+				bala.direction = Vector2.UP
+			1:
+				bala.direction = Vector2.DOWN
+			2:
+				bala.direction = Vector2.RIGHT
+			3:
+				bala.direction = Vector2.LEFT
+			_:
+				bala.direction = Vector2.RIGHT
+
+		bala.cargado = true
+		bala.ajustar_animacion()
+
+		bala.scale *= (1.0 + potencia)
+		bala.speed *= (1.0 + potencia * 1.5)
+
+		bala.ajustar_animacion()
+		get_tree().get_current_scene().add_child(bala)
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iyxsf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5xksy")
+}],
+"loop": true,
+"name": &"Amarillo(down)",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_uk4lf")
+}],
+"loop": true,
+"name": &"Amarillo(left)",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_8nhfa")
+}],
+"loop": true,
+"name": &"Amarillo(right)",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_nevgl")
+}],
+"loop": true,
+"name": &"Amarillo(up)",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_4raow")
+}],
+"loop": true,
+"name": &"Azul",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_spsp5")
+}],
+"loop": true,
+"name": &"Rojo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_f3omx")
+}],
+"loop": true,
+"name": &"Verde",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jt74"]
+size = Vector2(12, 13)
+
+[node name="Alma" type="CharacterBody2D"]
+script = SubResource("GDScript_u5mju")
+escena_bala = ExtResource("8_5xksy")
+
+[node name="Almaanims" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_iyxsf")
+animation = &"Verde"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5jt74")

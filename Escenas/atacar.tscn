@@ -1,0 +1,145 @@
+[gd_scene load_steps=10 format=3 uid="uid://chj1bqbgx0u53"]
+
+[ext_resource type="Texture2D" uid="uid://4lsqch1isiiq" path="res://Assets/Sprites/Cosas utíles (Batallas)/Medidor_de_ataque_precionado.png" id="1_vkrh3"]
+[ext_resource type="Texture2D" uid="uid://cacv8xr78dtxc" path="res://Assets/Sprites/Cosas utíles (Batallas)/Medidor_de_ataque.png" id="2_bnawo"]
+[ext_resource type="Texture2D" uid="uid://dagixuvp3f2o6" path="res://Assets/Sprites/Cosas utíles (Batallas)/Barra_de_ataque_critico.png" id="3_lqtdj"]
+[ext_resource type="Texture2D" uid="uid://n1vvlqwd0gpc" path="res://Assets/Sprites/Cosas utíles (Batallas)/Barra_de_ataque.png" id="4_fv22f"]
+[ext_resource type="Texture2D" uid="uid://bwltumv1bgs88" path="res://Assets/Sprites/Cosas utíles (Batallas)/Medidor_de_ataque_critico.png" id="5_bnawo"]
+
+[sub_resource type="GDScript" id="GDScript_yag3k"]
+script/source = "extends Control
+
+var medidor_sprite: AnimatedSprite2D
+var barra_sprite: AnimatedSprite2D
+var barra_pos := 0.0
+var direccion := -1
+var activo := false
+var tiempo_espera := 0.0  # Cooldown antes de aceptar la tecla
+
+signal ataque_terminado(danio)
+var enemigo_objetivo = null
+@export var velocidad := 400.0
+var barra_ancho := 0.0
+
+func _ready():
+	barra_sprite = $BarraDeAtaque
+	medidor_sprite = $MedidorDeAtaque
+	barra_ancho = barra_sprite.frames.get_frame_texture(barra_sprite.animation, 0).get_width()
+	hide()
+
+func iniciar(enemigo):
+	enemigo_objetivo = enemigo
+	activo = true
+	barra_pos = size.x - barra_ancho
+	direccion = -1
+	tiempo_espera = 0.3
+	show()
+
+func _process(delta):
+	if not activo:
+		return
+
+	# Cuenta atrás
+	if tiempo_espera > 0:
+		tiempo_espera -= delta
+		return
+
+	# Mover barra
+	barra_pos += direccion * velocidad * delta
+	if barra_pos < 0:
+		barra_pos = 0
+		direccion = 1
+	elif barra_pos > size.x - barra_ancho:
+		barra_pos = size.x - barra_ancho
+		direccion = -1
+
+	barra_sprite.position.x = barra_pos
+
+	# Disparo
+	if Input.is_action_just_pressed(\"ui_Z\"):
+		medidor_sprite.play(\"Z\")
+		activo = false
+		hide()
+		emit_signal(\"ataque_terminado\", 10)
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xahfg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vkrh3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bnawo")
+}],
+"loop": false,
+"name": &"Z",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bnawo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_njtx0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_lqtdj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lqtdj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lqtdj")
+}],
+"loop": false,
+"name": &"Critico",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fv22f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lqtdj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_bnawo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Atacar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_yag3k")
+
+[node name="MedidorDeAtaqueFondo" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.69, 1.35)
+sprite_frames = SubResource("SpriteFrames_xahfg")
+
+[node name="BarraDeAtaque" type="AnimatedSprite2D" parent="."]
+position = Vector2(126, -1)
+scale = Vector2(1.69, 1.35)
+sprite_frames = SubResource("SpriteFrames_njtx0")
+
+[node name="MedidorDeAtaque" type="AnimatedSprite2D" parent="."]
+position = Vector2(-95, -5.29396e-23)
+scale = Vector2(1.2, 1.35526)
+sprite_frames = SubResource("SpriteFrames_lqtdj")

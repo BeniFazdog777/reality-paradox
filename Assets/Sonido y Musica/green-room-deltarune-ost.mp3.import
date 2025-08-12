@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ymhpjxbtp23w"
+path="res://.godot/imported/green-room-deltarune-ost.mp3-3384061d313a20e10cc8ca56d2a49790.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sonido y Musica/green-room-deltarune-ost.mp3"
+dest_files=["res://.godot/imported/green-room-deltarune-ost.mp3-3384061d313a20e10cc8ca56d2a49790.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

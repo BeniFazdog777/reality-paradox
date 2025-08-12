@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c53wsauk188g5"
+path="res://.godot/imported/sndbomb-deltarune.mp3-c023b2303ff453b91cd4aed75cd4162f.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sonido y Musica/sndbomb-deltarune.mp3"
+dest_files=["res://.godot/imported/sndbomb-deltarune.mp3-c023b2303ff453b91cd4aed75cd4162f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

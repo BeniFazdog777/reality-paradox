@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0hrf2c5ufxs6"]
+
+[ext_resource type="Texture2D" uid="uid://b5k3bqf4fpqi5" path="res://Assets/Sprites/Cosas utiles/Boton.png" id="1_jv8a0"]
+[ext_resource type="Texture2D" uid="uid://f78afxbok3b7" path="res://Assets/Sprites/Cosas utiles/Boton precionado.png" id="2_ul18k"]
+
+[sub_resource type="GDScript" id="GDScript_2ibnk"]
+script/source = "extends Area2D
+
+func _ready():
+	self.body_entered.connect(_on_body_entered)
+	$\"../Plataformas/Se abre\".visible = false
+	$\"../Plataformas/Se abre\".enabled = false
+
+
+func _on_body_entered(body):
+	if body.name == \"Player\" or body.name == \"Segundo jugador\":
+		$BotonSP.play(\"Precionado\")
+		$\"../Plataformas/Se abre\".visible = true
+		$\"../Plataformas/Se abre\".enabled = true
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_05jmo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jv8a0")
+}],
+"loop": true,
+"name": &"Normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ul18k")
+}],
+"loop": true,
+"name": &"Precionado",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eok73"]
+size = Vector2(19, 26)
+
+[node name="Boton" type="Area2D"]
+script = SubResource("GDScript_2ibnk")
+
+[node name="BotonSP" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_05jmo")
+animation = &"Normal"
+
+[node name="BotonCL" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -6)
+shape = SubResource("RectangleShape2D_eok73")
